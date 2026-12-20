@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 import LoginPage from "./LoginPage";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 const MARKET_INDICES = [
   { name: "EXCHANGES", value: "NSE · BSE", delta: "ACTIVE", up: true },
