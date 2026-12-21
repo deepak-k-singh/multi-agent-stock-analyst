@@ -30,3 +30,30 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
+```
+
+### 2. Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Running Tests
+```bash
+cd backend
+python -m pytest -v
+```
+
+## Docker & PostgreSQL Setup
+To run the full stack locally with PostgreSQL using Docker Compose:
+```bash
+docker compose up --build
+```
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:8000
+- **API Docs:** http://localhost:8000/docs
+- **PostgreSQL:** `localhost:5432` (database: `marketmind`)
+
+## CI/CD (GitHub Actions)
+Every push and pull request to `main` automatically runs the backend test suite (`python -m pytest -v`) via `.github/workflows/ci.yml`.
